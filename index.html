@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Coffre">
+<meta name="theme-color" content="#000"><link rel="apple-touch-icon" id="ic"><title>Coffre</title>
+<style>
+:root{--bg:#000;--s:#1c1c1e;--s2:#2c2c2e;--m:#8e8e93;--a:#0a84ff;--r:#ff453a;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,pre{-webkit-user-select:text;user-select:text}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:#000;color:#fff;font:16px -apple-system,system-ui,sans-serif}
+#main{position:fixed;inset:0;display:flex;flex-direction:column}
+.v{position:fixed;inset:0;display:flex;flex-direction:column}
+.hd{padding:calc(var(--top) + 6px) 12px 8px;display:flex;align-items:center;gap:6px;min-height:calc(var(--top) + 54px)}
+.hd h1{flex:1;font-size:21px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b{background:var(--s);border:0;color:var(--a);font:inherit;padding:8px 13px;border-radius:12px}.b.d{color:var(--r)}
+.sc{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 10px calc(var(--bot) + 20px)}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;align-content:start}
+.c{position:relative;aspect-ratio:1;background:var(--s);overflow:hidden}
+.c img,.fc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;padding:6px 14px}
+.fc .ct{aspect-ratio:1;background:var(--s);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:44px}
+.fn{margin-top:6px;font-weight:600}small{color:var(--m)}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--m)}
+.vb{position:absolute;left:5px;bottom:5px;background:#000a;border-radius:6px;padding:1px 6px;font-size:12px}
+.nm{position:absolute;left:4px;right:4px;bottom:4px;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ck{display:none;position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--a);text-align:center;line-height:22px;font-size:14px;font-style:normal}
+.sel .ck{display:block}.sel img,.sel .ph{opacity:.55}
+.br{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 10px calc(var(--bot) + 10px);background:var(--s)}
+.em{text-align:center;color:var(--m);margin-top:30vh;grid-column:1/-1}
+.ov{background:#000}.sh,.md{background:#0009;justify-content:flex-end}.md{justify-content:center;align-items:center}
+.pn{background:var(--s);border-radius:18px 18px 0 0;padding:14px 12px calc(var(--bot) + 12px);max-height:80vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pt2{text-align:center;color:var(--m)}
+.so{border:0;background:var(--s2);color:var(--a);font:inherit;padding:14px;border-radius:12px}.so.d{color:var(--r)}
+.bx{background:var(--s);padding:20px;border-radius:16px;width:82%;display:flex;flex-direction:column;gap:12px;text-align:center}
+.bx input{font:inherit;padding:10px;border-radius:10px;border:0;background:var(--s2);color:#fff}.bx div{display:flex;gap:8px;justify-content:center}
+.r{display:flex;gap:10px;padding:10px;align-items:center}.r small{margin-left:auto}.r input[type=number]{width:70px;margin-left:auto;font:inherit;padding:6px;border-radius:8px;border:0;background:var(--s2);color:#fff}
+.pd{z-index:90;background:#000;align-items:center;justify-content:center;gap:24px}
+.pt{font-size:19px}.dots{display:flex;gap:16px;height:16px}.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #fff}.dots i.on{background:#fff}
+.dots.sh2{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.kp{display:grid;grid-template-columns:repeat(3,76px);gap:16px}.k{width:76px;height:76px;border-radius:50%;border:0;background:var(--s2);color:#fff;font:28px -apple-system,system-ui}.k:active{background:#48484a}
+.cx{position:absolute;bottom:calc(var(--bot) + 24px)}
+.vt{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(var(--top) + 4px) 10px 8px;background:linear-gradient(#000a,transparent)}
+.vn{font-size:13px;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.vs img,.vs video{width:100%;height:100%;object-fit:contain}
+.pb{position:absolute;z-index:3;top:calc(var(--top) + 6px);left:10px;right:60px;height:3px;background:#fff4;border-radius:2px}
+.pb i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.xs{position:absolute;z-index:3;top:calc(var(--top) + 2px);right:8px;background:#0008;color:#fff;padding:2px 10px}
+.ov iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.hb{position:absolute;z-index:3;top:calc(var(--top) + 4px);right:6px;display:flex;gap:6px;opacity:.55}.hb .b{padding:4px 10px;background:#000a;color:#fff}
+.eg{position:absolute;left:0;top:0;bottom:0;width:16px;z-index:2}
+pre{position:absolute;inset:0;margin:0;padding:calc(var(--top) + 50px) 12px 30px;overflow:auto;background:#0d0d0d;color:#ddd;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;z-index:1}
+.ts{position:fixed;z-index:120;left:50%;bottom:calc(var(--bot) + 30px);transform:translateX(-50%);background:var(--s2);padding:10px 16px;border-radius:20px}
+</style></head><body><div id="main"></div>
+<input type="file" id="fi" multiple accept="image/*,video/*,.html,.htm,.zip" hidden><input type="file" id="zi" accept=".zip,application/zip" hidden>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={path:null,sel:new Set(),folders:[],items:[],lp:0};let db,ch,urls=[];
+const MT={mp4:'video/mp4',m4v:'video/mp4',mov:'video/quicktime',webm:'video/webm',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp',heic:'image/heic',heif:'image/heif',avif:'image/avif',bmp:'image/bmp',html:'text/html',htm:'text/html'};
+/* ---------- base de données ---------- */
+const open=()=>new Promise((ok,ko)=>{const r=indexedDB.open('coffre',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('folders',{keyPath:'id'});d.createObjectStore('items',{keyPath:'id'});d.createObjectStore('blobs',{keyPath:'id'})};r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>ko(r.error)});
+const tx=(s,m,f)=>new Promise((ok,ko)=>{const t=db.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ko(t.error)});
+const put=(s,v)=>tx(s,'readwrite',o=>o.put(v)),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k)),all=s=>tx(s,'readonly',o=>o.getAll()),get=(s,k)=>tx(s,'readonly',o=>o.get(k));
+async function load(){S.folders=(await all('folders')).sort((a,b)=>a.t-b.t);S.items=(await all('items')).sort((a,b)=>a.t-b.t)}
+/* ---------- utilitaires UI ---------- */
+const toast=t=>{const e=E('div','ts',esc(t));document.body.append(e);setTimeout(()=>e.remove(),2400)};
+const busy=t=>{const o=E('div','v md',`<div class=bx>${esc(t)}<small>Ne ferme pas l'application</small></div>`);o.style.zIndex=95;document.body.append(o);return o};
+function sheet(t,opts,body){const o=E('div','v ov sh'),p=E('div','pn',`<div class=pt2>${esc(t)}</div>`);o.style.zIndex=80;if(body)p.append(body);
+opts.forEach(x=>{const b=E('button','so'+(x.d?' d':''),esc(x.t));b.onclick=()=>{o.remove();x.fn()};p.append(b)});
+const c=E('button','so','Annuler');c.onclick=()=>o.remove();p.append(c);o.append(p);o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o)}
+function ask(t,v,fn){const o=E('div','v ov md',`<div class=bx><b>${esc(t)}</b><input value="${esc(v||'')}" maxlength=60><div><button class=b>Annuler</button><button class=b>OK</button></div></div>`);o.style.zIndex=80;
+const i=o.querySelector('input'),[c,k]=o.querySelectorAll('button');c.onclick=()=>o.remove();k.onclick=()=>{const x=i.value.trim();if(x){o.remove();fn(x)}};document.body.append(o);i.focus()}
+const pick=(t,ex,fn)=>sheet(S.folders.filter(f=>f.id!==ex).length?t:'Aucun autre dossier',S.folders.filter(f=>f.id!==ex).map(f=>({t:'📁 '+f.name,fn:()=>fn(f.id)})));
+function lp(el,fn){let t,x,y;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;t=setTimeout(()=>{t=0;S.lp=1;fn()},750)},{passive:true});
+el.addEventListener('touchmove',e=>{if(t&&Math.hypot(e.touches[0].clientX-x,e.touches[0].clientY-y)>8){clearTimeout(t);t=0}},{passive:true});
+['touchend','touchcancel'].forEach(k=>el.addEventListener(k,()=>{clearTimeout(t);setTimeout(()=>S.lp=0,350)}));el.oncontextmenu=e=>e.preventDefault()}
+function swd(o,can,fn){let a=null;o.addEventListener('touchstart',e=>{a=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+o.addEventListener('touchend',e=>{if(!a)return;const t=e.changedTouches[0];if(t.clientY-a.y>110&&Math.abs(t.clientX-a.x)<90&&can())fn();a=null},{passive:true})}
+function back(){const ov=[...document.querySelectorAll('.ov')].pop();if(ov){(ov.close||ov.remove.bind(ov))();return}
+if(S.sel.size){S.sel.clear();render(1)}else if(S.path){S.path=null;render()}}
+let ex=null;addEventListener('touchstart',e=>{const t=e.touches[0];ex=e.touches.length==1&&t.clientX<28?{x:t.clientX,y:t.clientY}:null},{passive:true});
+addEventListener('touchend',e=>{if(!ex||$('#lock'))return;const t=e.changedTouches[0];if(t.clientX-ex.x>70&&Math.abs(t.clientY-ex.y)<70)back();ex=null},{passive:true});
+addEventListener('gesturestart',e=>e.preventDefault());
+/* ---------- code secret ---------- */
+const H=async c=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cf1:'+c)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function pad(title,len,cancel,fn){const o=E('div','v pd',`<div class=pt>${esc(title)}</div><div class=dots></div><div class=kp></div>${cancel?'<button class="b cx">Annuler</button>':''}`);let b='';const D=o.querySelector('.dots'),K=o.querySelector('.kp');
+const draw=()=>D.innerHTML=Array.from({length:len||Math.max(b.length,4)},(_,i)=>`<i class="${i<b.length?'on':''}"></i>`).join('');
+const go=async()=>{if(!b)return;if(await fn(b))o.remove();else{D.classList.add('sh2');setTimeout(()=>D.classList.remove('sh2'),400);b='';draw()}};
+['1','2','3','4','5','6','7','8','9','⌫','0','OK'].forEach(k=>{const e=E('button','k',k);e.onclick=()=>{if(k==='OK')return go();if(k==='⌫')b=b.slice(0,-1);else if(b.length<8)b+=k;draw();if(len&&b.length===len)go()};K.append(e)});
+if(cancel)o.querySelector('.cx').onclick=()=>o.remove();draw();document.body.append(o);return o}
+function showLock(){if($('#lock'))return;document.querySelectorAll('video').forEach(v=>v.pause());const o=pad('Entrez le code',+localStorage.cl||4,0,async c=>(await H(c))===ch);o.id='lock';o.style.zIndex=100}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)showLock()});addEventListener('pagehide',showLock);
+function chg(){pad('Code actuel',+localStorage.cl||4,1,async c=>{if(await H(c)!==ch)return false;
+setTimeout(()=>pad('Nouveau code (4 à 8 chiffres)',0,1,async n=>{if(n.length<4)return false;
+setTimeout(()=>pad('Confirmer le nouveau code',n.length,1,async m=>{if(m!==n)return false;ch=await H(n);localStorage.ch=ch;localStorage.cl=n.length;toast('Code modifié');return true}),0);return true}),0);return true})}
+/* ---------- import ---------- */
+const cv=(s,w,h)=>new Promise(r=>{const c=document.createElement('canvas'),k=Math.min(1,480/Math.max(w,h));c.width=(w*k|0)||1;c.height=(h*k|0)||1;c.getContext('2d').drawImage(s,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.8)});
+async function thumb(b,t){if(t==='html')return null;if(t==='img'){const m=await createImageBitmap(b),r=await cv(m,m.width,m.height);m.close&&m.close();return r}
+return new Promise((res,rej)=>{const v=document.createElement('video'),u=URL.createObjectURL(b);v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;let d=0;const end=x=>{if(d)return;d=1;URL.revokeObjectURL(u);x?res(x):rej()};
+setTimeout(()=>end(0),7000);v.onerror=()=>end(0);v.onloadeddata=()=>{v.currentTime=Math.min(.1,(v.duration||1)/2)};v.onseeked=async()=>end(await cv(v,v.videoWidth,v.videoHeight))})}
+async function addFile(f,fo,name){name=name||f.name;const e=(name.split('.').pop()||'').toLowerCase(),m=f.type||MT[e]||'';
+const type=/^html?$/.test(e)?'html':(m.startsWith('video')||/^(mp4|mov|m4v|webm)$/.test(e))?'vid':(m.startsWith('image')||MT[e]&&MT[e].startsWith('image'))?'img':null;if(!type)return 0;
+const id=crypto.randomUUID(),blob=f.slice(0,f.size,m),it={id,folder:fo,type,name,t:Date.now()+Math.random()};try{it.thumb=await thumb(blob,type)}catch(_){}
+await put('blobs',{id,b:blob});await put('items',it);S.items.push(it);return 1}
+async function ensure(n){let f=S.folders.find(x=>x.name===n);if(!f){f={id:crypto.randomUUID(),name:n,cover:null,t:Date.now()};await put('folders',f);S.folders.push(f)}return f.id}
+async function importZip(f){const sz=f.size,tl=new DataView(await f.slice(Math.max(0,sz-65557),sz).arrayBuffer());let i=tl.byteLength-22;while(i>=0&&tl.getUint32(i,true)!==0x06054b50)i--;if(i<0)return 0;
+const n=tl.getUint16(i+10,true),cs=tl.getUint32(i+12,true),co=tl.getUint32(i+16,true),cd=new DataView(await f.slice(co,co+cs).arrayBuffer()),u8=new Uint8Array(cd.buffer);let p=0,cnt=0;
+for(let k=0;k<n;k++){const me=cd.getUint16(p+10,true),cz=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),el=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true),name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));p+=46+nl+el+cl;
+if(name.endsWith('/')||/(^|\/)(\.|__MACOSX)/.test(name))continue;
+const lh=new DataView(await f.slice(lo,lo+30).arrayBuffer()),ds=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);let b=f.slice(ds,ds+cz);
+if(me===8)b=await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();else if(me!==0)continue;
+const pa=name.split('/'),base=pa.pop();cnt+=await addFile(b,await ensure(pa[0]||'Import'),base)}return cnt}
+async function imp(inp){const fs=[...inp.files];inp.value='';if(!fs.length)return;const o=busy('Import en cours…');let n=0;
+try{for(const f of fs)n+=/\.zip$/i.test(f.name)?await importZip(f):await addFile(f,S.path||await ensure('Import'))}catch(e){toast('Erreur : '+(e.message||e))}o.remove();toast(n+' élément(s) importé(s)');render(1)}
+$('#fi').onchange=()=>imp($('#fi'));$('#zi').onchange=()=>imp($('#zi'));
+/* ---------- export ZIP ---------- */
+const T=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
+const cl=n=>n.replace(/[\\/:*?"<>|]/g,'_');
+async function exportZip(){if(!S.items.length)return toast('Rien à exporter');const o=busy('Export en cours…');
+try{const P=[],C=[],te=new TextEncoder(),used=new Set();let off=0,cs=0,cnt=0;
+for(const it of S.items){const fo=S.folders.find(f=>f.id===it.folder);if(!fo)continue;let n=cl(fo.name)+'/'+cl(it.name);while(used.has(n))n=n.replace(/(\.[^.\/]*)?$/,'_'+Math.random().toString(36).slice(2,5)+'$1');used.add(n);
+const {b}=await get('blobs',it.id),c=crc(new Uint8Array(await b.arrayBuffer())),nb=te.encode(n),z=b.size;
+const l=new DataView(new ArrayBuffer(30));l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,0x21,true);l.setUint32(14,c,true);l.setUint32(18,z,true);l.setUint32(22,z,true);l.setUint16(26,nb.length,true);
+P.push(l,nb,b);
+const h=new DataView(new ArrayBuffer(46));h.setUint32(0,0x02014b50,true);h.setUint16(4,20,true);h.setUint16(6,20,true);h.setUint16(8,0x800,true);h.setUint16(14,0x21,true);h.setUint32(16,c,true);h.setUint32(20,z,true);h.setUint32(24,z,true);h.setUint16(28,nb.length,true);h.setUint32(42,off,true);
+C.push(h,nb);cs+=46+nb.length;off+=30+nb.length+z;cnt++}
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,cnt,true);e.setUint16(10,cnt,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+const zb=new Blob([...P,...C,e],{type:'application/zip'}),f=new File([zb],'coffre.zip',{type:'application/zip'});o.remove();
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}}else{const a=E('a');a.href=URL.createObjectURL(zb);a.download='coffre.zip';a.click()}
+}catch(e){o.remove();toast('Erreur export : '+(e.message||e))}}
+/* ---------- actions ---------- */
+const after=()=>{S.sel.clear();render(1)};
+async function move(ids,to){for(const id of ids){const it=S.items.find(x=>x.id===id);it.folder=to;await put('items',it)}after()}
+async function copy(ids,to){for(const id of ids){const it=S.items.find(x=>x.id===id),{b}=await get('blobs',id),n={...it,id:crypto.randomUUID(),folder:to,t:Date.now()+Math.random()};await put('blobs',{id:n.id,b});await put('items',n);S.items.push(n)}after()}
+async function rm(ids){for(const id of ids){await del('items',id);await del('blobs',id);S.items=S.items.filter(x=>x.id!==id);for(const f of S.folders)if(f.cover===id){f.cover=null;await put('folders',f)}}after()}
+async function nf(n){S.path=null;await ensure(n);render()}
+function itemMenu(it,o){const cur=it.folder,fo=S.folders.find(f=>f.id===cur),opts=[{t:'Déplacer',fn:()=>pick('Déplacer vers',cur,t=>{o.close();move([it.id],t)})},{t:'Copier',fn:()=>pick('Copier vers',null,t=>{copy([it.id],t);toast('Copié')})}];
+if(it.type!=='html')opts.push({t:'Définir comme couverture',fn:()=>{fo.cover=it.id;put('folders',fo);toast('Couverture définie')}});
+opts.push({t:'Supprimer',d:1,fn:()=>sheet('Supprimer définitivement ?',[{t:'Supprimer',d:1,fn:()=>{o.close();rm([it.id])}}])});sheet(it.name,opts)}
+/* ---------- visionneuse ---------- */
+function zoom(st,el){let s=1,x=0,y=0,d0=0,s0=1,p=null,lt=0;el.z=()=>s;const ap=()=>el.style.transform=`translate(${x}px,${y}px) scale(${s})`,D=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+st.addEventListener('touchstart',e=>{if(e.touches.length===2){d0=D(e.touches);s0=s;p=null}else{p={x:e.touches[0].clientX-x,y:e.touches[0].clientY-y};const n=Date.now();if(n-lt<300){s=s>1?1:2.5;x=y=0;ap()}lt=n}},{passive:true});
+st.addEventListener('touchmove',e=>{if(e.touches.length===2&&d0){s=Math.min(6,Math.max(1,s0*D(e.touches)/d0));if(s===1)x=y=0;ap()}else if(s>1&&p&&e.touches.length===1){x=e.touches[0].clientX-p.x;y=e.touches[0].clientY-p.y;ap()}},{passive:true});
+st.addEventListener('touchend',()=>{d0=0;p=null;if(s<1.02){s=1;x=y=0;ap()}})}
+async function view(id){const it=S.items.find(x=>x.id===id),{b}=await get('blobs',id),url=URL.createObjectURL(b),o=E('div','v ov',`<div class=vt><button class=b>✕</button><span class=vn>${esc(it.name)}</span><button class=b>•••</button></div><div class=vs></div>`),st=o.querySelector('.vs');let el;o.style.zIndex=50;
+if(it.type==='vid'){el=E('video');el.src=url;el.controls=true;el.playsInline=true;el.autoplay=true;st.append(el)}else{el=E('img');el.src=url;el.draggable=false;st.append(el);zoom(st,el)}
+o.close=()=>{el.pause&&el.pause();URL.revokeObjectURL(url);o.remove()};const [x,m]=o.querySelectorAll('button');x.onclick=o.close;m.onclick=()=>itemMenu(it,o);
+swd(o,()=>!el.z||el.z()===1,o.close);document.body.append(o)}
+/* ---------- lecteur HTML ---------- */
+async function html(id){const it=S.items.find(x=>x.id===id),{b}=await get('blobs',id),url=URL.createObjectURL(new Blob([b],{type:'text/html'})),
+o=E('div','v ov',`<iframe sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock" allow="fullscreen;autoplay;clipboard-write"></iframe><pre hidden></pre><div class=eg></div><div class=hb><button class=b>✕</button><button class=b>&lt;/&gt;</button><button class=b>↻</button></div>`);o.style.zIndex=50;
+const fr=o.querySelector('iframe'),pr=o.querySelector('pre'),[x,c,r]=o.querySelectorAll('.hb button');fr.src=url;o.close=()=>{URL.revokeObjectURL(url);o.remove()};x.onclick=o.close;r.onclick=()=>{fr.src=url};
+c.onclick=async()=>{if(pr.hidden){pr.textContent=await b.text();pr.hidden=false}else pr.hidden=true};document.body.append(o)}
+/* ---------- diaporama ---------- */
+function ss(){if(!S.folders.length)return toast('Crée d’abord un dossier');
+const b=E('div','',S.folders.map(f=>`<label class=r><input type=checkbox value="${f.id}">${esc(f.name)}<small>${S.items.filter(i=>i.folder===f.id&&i.type!=='html').length}</small></label>`).join('')+'<label class=r>Durée par photo (secondes)<input type=number id=sec value=3 min=1 max=120></label>');
+sheet('Diaporama aléatoire',[{t:'Lancer',fn:()=>play([...b.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value),Math.max(1,+b.querySelector('#sec').value||3))}],b)}
+function play(ids,sec){const pool=S.items.filter(i=>ids.includes(i.folder)&&i.type!=='html');if(!pool.length)return toast('Aucun média dans la sélection');
+const o=E('div','v ov','<div class=pb><i></i></div><button class="b xs">✕</button><div class=vs></div>'),st=o.querySelector('.vs'),bar=o.querySelector('i');o.style.zIndex=70;
+let hist=[],pos=-1,raf,url,live=1,tok=0;const clear=()=>{cancelAnimationFrame(raf);if(url)URL.revokeObjectURL(url);url=0;st.innerHTML=''};
+const rnd=()=>{let it;do it=pool[Math.random()*pool.length|0];while(pool.length>1&&hist.length&&it.id===hist[hist.length-1].id);return it};
+async function show(it){clear();const k=++tok,{b}=await get('blobs',it.id);if(!live||k!==tok)return;url=URL.createObjectURL(b);bar.style.width='0';let el;
+if(it.type==='vid'){el=E('video');el.src=url;el.playsInline=true;el.autoplay=true;el.onended=next;el.onerror=next;el.ontimeupdate=()=>bar.style.width=(el.currentTime/(el.duration||1)*100)+'%';st.append(el);el.play().catch(()=>{el.muted=true;el.play().catch(()=>{})})}
+else{el=E('img');el.src=url;st.append(el);const t0=performance.now(),f=n=>{const p=Math.min(1,(n-t0)/(sec*1000));bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(f);else next()};raf=requestAnimationFrame(f)}}
+function next(){if(++pos>=hist.length)hist.push(rnd());show(hist[pos])}const prev=()=>{if(pos>0){pos--;show(hist[pos])}};
+o.close=()=>{live=0;clear();o.remove()};o.querySelector('.xs').onclick=o.close;o.onclick=e=>{if(e.target.closest('button'))return;e.clientX<innerWidth/2?prev():next()};swd(o,()=>1,o.close);document.body.append(o);next()}
+/* ---------- Reddit via proxy ---------- */
+function setRW(go){ask('Adresse du proxy (https://….workers.dev)',localStorage.rw||'',v=>{v=v.trim().replace(/\/+$/,'');if(!/^https:\/\/[^\s/]+$/.test(v))return toast('Adresse invalide (https:// requis)');localStorage.rw=v;if(go)reddit()})}
+function reddit(){const w=(localStorage.rw||'').replace(/\/+$/,'');if(!w)return setRW(1);
+const o=E('div','v ov','<iframe></iframe><div class=eg></div><div class=hb><button class=b>✕</button><button class=b>‹</button><button class=b>⌂</button></div>');o.style.zIndex=50;
+const fr=o.querySelector('iframe'),[x,bk,hm]=o.querySelectorAll('.hb button'),org=new URL(w).origin;fr.src=w+'/';
+const on=e=>{if(e.source!==fr.contentWindow||e.origin!==org||!e.data||e.data.coffre!=='save')return;rsave(String(e.data.url||''),w)};addEventListener('message',on);
+o.close=()=>{removeEventListener('message',on);fr.src='about:blank';o.remove()};x.onclick=o.close;
+bk.onclick=()=>fr.contentWindow.postMessage({cmd:'back'},'*');hm.onclick=()=>fr.contentWindow.postMessage({cmd:'home'},'*');document.body.append(o)}
+function rsave(url,w){let u;try{u=new URL(url)}catch(_){return toast('Lien média introuvable')}
+let h=u.hostname,p=u.pathname+u.search,c,name;
+if(h==='preview.redd.it'){h='i.redd.it';p=u.pathname}
+if(h==='v.redd.it'){const id=u.pathname.split('/')[1];c=['DASH_1080.mp4','DASH_720.mp4','DASH_480.mp4','DASH_360.mp4','CMAF_1080.mp4','CMAF_720.mp4','CMAF_480.mp4','CMAF_360.mp4'].map(n=>'v.redd.it/'+id+'/'+n);name='reddit_'+id+'.mp4'}
+else{c=[h+p];name=decodeURIComponent(u.pathname.split('/').pop()||'reddit');if(!/\.[a-z0-9]{2,4}$/i.test(name))name+='.jpg'}
+const go=async fid=>{const o=busy('Téléchargement…');let r=null;
+for(const x of c){try{const q=await fetch(w+'/_m/'+x);if(q.ok){const b=await q.blob();if(b.size){r=b;break}}}catch(_){}}
+if(!r){o.remove();return toast('Échec du téléchargement')}
+try{const n=await addFile(r,fid,name);o.remove();toast(n?'Enregistré ✓':'Format non pris en charge');render(1)}catch(e){o.remove();toast('Erreur : '+(e.message||e))}};
+const fs=S.folders.map(f=>({t:'📁 '+f.name,fn:()=>go(f.id)}));fs.push({t:'＋ Nouveau dossier',fn:()=>ask('Nom du dossier','',async n=>go(await ensure(n)))});sheet('Enregistrer dans…',fs)}
+/* ---------- réglages ---------- */
+function cfg(){sheet('Réglages',[{t:'Exporter tout (ZIP)',fn:exportZip},{t:'Importer un ZIP',fn:()=>$('#zi').click()},{t:'Proxy Reddit (adresse)',fn:()=>setRW(0)},{t:'Changer le code',fn:chg}])}
+/* ---------- affichage ---------- */
+const U=b=>{const u=URL.createObjectURL(b);urls.push(u);return u};
+function hdr(){const h=$('#hd'),br=$('#br'),fo=S.folders.find(f=>f.id===S.path),n=S.sel.size;h.innerHTML='';
+const B=(t,fn)=>{const b=E('button','b',t);b.onclick=fn;h.append(b)},Tt=t=>h.append(E('h1','',esc(t)));
+if(n){B('Annuler',()=>{S.sel.clear();render(1)});Tt(n+' sélectionné'+(n>1?'s':''))}
+else if(fo){B('‹',back);Tt(fo.name);B('＋ Importer',()=>$('#fi').click())}
+else{Tt('Coffre');B('▶',ss);B('R',()=>reddit());B('⚙︎',cfg);B('＋',()=>ask('Nom du dossier','',nf))}
+br.hidden=!n;br.innerHTML='';if(n){const ids=[...S.sel],A=(t,fn,c)=>{const b=E('button','b '+(c||''),t);b.onclick=fn;br.append(b)};
+A('Déplacer',()=>pick('Déplacer vers',S.path,t=>move(ids,t)));A('Copier',()=>pick('Copier vers',null,t=>copy(ids,t)));
+if(n===1&&S.items.find(i=>i.id===ids[0]).type!=='html')A('Couverture',()=>{fo.cover=ids[0];put('folders',fo);after()});
+A('Supprimer',()=>sheet('Supprimer définitivement ?',[{t:'Supprimer',d:1,fn:()=>rm(ids)}]),'d')}}
+function render(keep){const m=$('#main'),old=m.querySelector('.sc'),top=keep&&old?old.scrollTop:0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+const fo=S.folders.find(f=>f.id===S.path);if(S.path&&!fo)S.path=null;
+m.innerHTML='<div class=hd id=hd></div><div class=sc id=sc></div><div class=br id=br hidden></div>';const sc=$('#sc');
+if(!fo){sc.className='sc f';if(!S.folders.length)sc.innerHTML='<div class=em>Aucun dossier.<br>Appuie sur ＋ pour en créer un.</div>';
+S.folders.forEach(f=>{const its=S.items.filter(i=>i.folder===f.id),cv=S.items.find(i=>i.id===f.cover&&i.thumb)||its.find(i=>i.thumb),
+c=E('div','fc',`<div class=ct>${cv?`<img src="${U(cv.thumb)}">`:'📁'}</div><div class=fn>${esc(f.name)}</div><small>${its.length} élément${its.length>1?'s':''}</small>`);
+c.onclick=()=>{if(S.lp)return;S.path=f.id;render()};
+lp(c,()=>sheet(f.name,[{t:'Renommer',fn:()=>ask('Nouveau nom',f.name,x=>{f.name=x;put('folders',f);render(1)})},{t:'Supprimer le dossier',d:1,fn:()=>sheet('Supprimer le dossier et son contenu ?',[{t:'Supprimer',d:1,fn:async()=>{await rm(its.map(i=>i.id));await del('folders',f.id);S.folders=S.folders.filter(x=>x!==f);render()}}])}]));sc.append(c)})}
+else{sc.className='sc g';const its=S.items.filter(i=>i.folder===fo.id);if(!its.length)sc.innerHTML='<div class=em>Dossier vide.<br>Appuie sur ＋ Importer.</div>';
+its.forEach(i=>{const c=E('div','c'+(S.sel.has(i.id)?' sel':''),(i.thumb?`<img src="${U(i.thumb)}">`:`<div class=ph>${i.type==='html'?'&lt;/&gt;':'🖼'}</div>`)+(i.type==='vid'?'<span class=vb>▶</span>':'')+(i.type==='html'?`<span class=nm>${esc(i.name)}</span>`:'')+'<i class=ck>✓</i>');
+c.onclick=()=>{if(S.lp)return;if(S.sel.size){S.sel.has(i.id)?S.sel.delete(i.id):S.sel.add(i.id);c.classList.toggle('sel');hdr()}else i.type==='html'?html(i.id):view(i.id)};
+lp(c,()=>{S.sel.add(i.id);c.classList.add('sel');hdr()});sc.append(c)})}
+hdr();sc.scrollTop=top}
+function icon(){const c=E('canvas');c.width=c.height=180;const x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,180,180);x.font='100px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('🔒',90,98);$('#ic').href=c.toDataURL('image/png')}
+(async()=>{await open();await load();ch=localStorage.ch;if(!ch){ch=await H(atob('MDUwNw=='));localStorage.ch=ch}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}icon();render();showLock()})();
+</script></body></html>
